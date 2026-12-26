@@ -1,6 +1,7 @@
 // Plays the demo page in Chrome against testnet: two players at the same time,
 // one shop that closes and one that vanishes. Needs `npm run build` first.
-// Screenshots go to the folder given as the first argument.
+// Screenshots go to the folder given as the first argument. Give a web address
+// as the second to test a published copy instead of the local build.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright-core';
@@ -8,7 +9,8 @@ import { preview } from 'vite';
 
 const shots = process.argv[2] ?? 'dist-shots';
 mkdirSync(shots, { recursive: true });
-const server = await preview({ preview: { port: 4173, strictPort: true } });
+const url = process.argv[3] ?? 'http://localhost:4173';
+const server = process.argv[3] ? undefined : await preview({ preview: { port: 4173, strictPort: true } });
 const browser = await chromium.launch({ channel: 'chrome' });
 
 async function player(name: string, width: number, play: (t: Player) => Promise<void>) {
@@ -16,7 +18,7 @@ async function player(name: string, width: number, play: (t: Player) => Promise<
   const t = new Player(name, page);
   page.on('pageerror', (e) => t.errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && t.errors.push(m.text()));
-  await page.goto('http://localhost:4173');
+  await page.goto(url);
   await t.shot('0-start');
   try {
     await t.press('start');
@@ -88,6 +90,6 @@ const results = await Promise.allSettled([
   }),
 ]);
 await browser.close();
-await server.close();
+await server?.close();
 for (const r of results) if (r.status === 'rejected') console.error(r.reason);
 process.exit(results.some((r) => r.status === 'rejected') ? 1 : 0);
