@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --ink: #14213d;
+  --soft: #5b6780;
+  --line: #d5dbe6;
+  --customer: #0a7d5a;
+  --shop: #b4540a;
+  --funder: #5b3cc4;
+  --stranger: #4a5568;
+  font: 17px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: #f3f5f9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+header { max-width: 720px; }
+.brand { font-weight: 800; color: var(--customer); margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 8px 0 16px; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0; }
+h3 { font-size: 17px; margin: 0; }
+a { color: inherit; }
+.note, footer { color: var(--soft); font-size: 15px; }
+footer { margin-top: 40px; }
+
+button {
+  font: inherit; font-weight: 600; color: #fff; background: var(--c, var(--ink));
+  border: 2px solid var(--c, var(--ink)); border-radius: 10px; padding: 8px 14px; min-height: 44px; cursor: pointer;
+}
+button.quiet { background: #fff; color: var(--c, var(--ink)); }
+button.danger { background: #fff; color: #b3172b; border-color: #b3172b; }
+button.big { font-size: 20px; padding: 14px 26px; }
+button:disabled { background: #e8ebf1; border-color: #e8ebf1; color: #667085; cursor: default; }
+button:not(:disabled):hover { filter: brightness(0.93); }
+:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
+
+.status { min-height: 52px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 19px; margin: 12px 0; }
+.status i { flex: none; }
+.status i { width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.pass { background: var(--ink); color: #fff; border-radius: 18px; padding: 20px; }
+.pass-top { display: flex; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; align-items: baseline; }
+.pass-top p { margin: 0; font-weight: 600; }
+.pass ol { list-style: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 16px 0 0; }
+.pass li { border-radius: 10px; padding: 10px 4px; min-height: 76px; text-align: center; border: 2px solid #ffffff40; display: grid; align-content: center; }
+.pass li b { font-size: 20px; }
+.pass li span { font-size: 12px; overflow-wrap: anywhere; line-height: 1.2; }
+.pass .safe { background: #d5f5e8; color: #06442f; border-color: #d5f5e8; }
+.pass .used { background: transparent; border-style: dashed; }
+.pass .marked { background: #ffdf8f; color: #4a3000; border-color: #ffdf8f; }
+.pass .home { background: #fff; color: var(--customer); border-color: var(--customer); }
+
+.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+.roles article { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; }
+.roles h3 { color: var(--c); }
+.roles p { margin: 6px 0; font-size: 15px; }
+.roles .cash { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.roles .stranger .cash { font-size: 17px; line-height: 33px; }
+.roles small { font-size: 14px; font-weight: 500; color: var(--soft); }
+.roles div { display: grid; gap: 8px; margin-top: auto; padding-top: 10px; }
+.customer { --c: var(--customer); }
+.shop { --c: var(--shop); }
+.funder { --c: var(--funder); }
+.stranger { --c: var(--stranger); }
+
+.cheats { border: 1px dashed #98a2b3; border-radius: 14px; padding: 16px; }
+.cheats p { margin: 4px 0 12px; }
+.cheats div { display: flex; flex-wrap: wrap; gap: 8px; }
+.log { margin: 28px 0; }
+.log ol { padding-left: 32px; }
+.log li { padding: 5px 0; }
+.log a { color: var(--soft); font-size: 15px; white-space: nowrap; }
+.log .refused { color: #b3172b; }
+
+@media (max-width: 900px) { .roles { grid-template-columns: 1fr 1fr; } .pass ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 560px) { .roles { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .status i { animation-duration: 3s; } }

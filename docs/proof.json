@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-26T11:44:48.271Z",
+  "contract": "CCCEO4PPMLDDXBSZ5Z6TUDDHHDQ4AAH6ETVXGUUTXTVFZNQMV7JL2TSU",
+  "stories": [
+    {
+      "title": "Shop closes",
+      "steps": [
+        {
+          "what": "The shop lists 10 classes for $100",
+          "tx": "ac7dc69f49e0332518e582dbbabbd6afe1dc8f17357ec2065175633c6cf1dcd1"
+        },
+        {
+          "what": "The funder offers cash, down $60 at most",
+          "tx": "48d6705dc7a02bdaa6cb5c2e777fe60723711e4b199d4dbd8b0dc8df9fdf54d7"
+        },
+        {
+          "what": "Ana pays $100, which the contract keeps",
+          "tx": "2b4170133b54cee7da799f77e5ae90b53793d06774dab916da92ddbde5964c1b"
+        },
+        {
+          "what": "The shop takes $60 today",
+          "tx": "fbc5908ad5b561fb204e2ae83e727f0b0918e034fa0d9e51adca34e8dfe6ac49"
+        },
+        {
+          "what": "Checked: the shop has $60"
+        },
+        {
+          "what": "The shop asks for $1 more",
+          "refusedWith": "OverLimit"
+        },
+        {
+          "what": "A stranger tries to end the pass while the shop is open",
+          "refusedWith": "ShopActive"
+        },
+        {
+          "what": "Ana takes class 1",
+          "tx": "998490c19fbcea21375bb6d8e9aa4b750e4d7470b6d9a0bb96b8ff3380dd5e99"
+        },
+        {
+          "what": "Ana takes class 2",
+          "tx": "4e74abda8366fceb4555f8b6a007c184134032adaf57624487770b9abe4c0dfe"
+        },
+        {
+          "what": "Ana takes class 3",
+          "tx": "0166faa2c64bd263124bce303fe9f7a50b67390a78a433203643cbd5a63ee9fe"
+        },
+        {
+          "what": "Class 3 is counted twice",
+          "refusedWith": "StaleCount"
+        },
+        {
+          "what": "The shop closes",
+          "tx": "0f5dce27eb070bdf1b3096ad64942c29b6e51f5f0e776a982ec5355dbd718b1a"
+        },
+        {
+          "what": "A stranger sends the unused $70 home to Ana",
+          "tx": "d20650af165a922e27082c324bd557d661089b5b6d55e81e302be717b54dde84"
+        },
+        {
+          "what": "Checked: Ana has $970"
+        },
+        {
+          "what": "The funder takes back what is left",
+          "tx": "b916244df4868606287176f6ce4754153f3ead15bad3e024db732d35a78bece1"
+        },
+        {
+          "what": "Checked: the funder (who lost $30) has $970"
+        },
+        {
+          "what": "Checked: the shop has $60"
+        }
+      ]
+    },
+    {
+      "title": "Fake customer",
+      "steps": [
+        {
+          "what": "A dishonest shop lists a pass",
+          "tx": "3a0bec5b05540a357ad4c2f6694f43fa4528c4bbd9136de8888affaac357bda5"
+        },
+        {
+          "what": "The funder offers cash, down $60 at most",
+          "tx": "80c4b0dc7532835f8b99b798969470fa2d3b3be8c1bc3abee8d1ed0d7ec279d3"
+        },
+        {
+          "what": "The shop buys its own pass through a puppet",
+          "tx": "299f1dd814df3516a07c510bfc9e9ce9003f6ca5f4dbf8ad7adb387c9762b6a4"
+        },
+        {
+          "what": "It takes the $60",
+          "tx": "0407eb60c78eb0ee09e67d593f0e2c78bd2ca51acb010642542d24891cfda980"
+        },
+        {
+          "what": "The puppet quits with a full refund",
+          "tx": "37ecd41d850204d89a13f154fb0c00886699bbf7089a2b653c532cf009bff963"
+        },
+        {
+          "what": "The puppet buys again",
+          "tx": "ab63972430ba181d3ac67967b88cf843271fdc7126e7f3d849db77c49f8cddbf"
+        },
+        {
+          "what": "The shop tries to take money a second time",
+          "refusedWith": "OverLimit"
+        },
+        {
+          "what": "Checked: the funder is down $60, the limit they chose, and $40 is untouched"
+        }
+      ]
+    },
+    {
+      "title": "Shop goes silent",
+      "steps": [
+        {
+          "what": "The shop lists a pass and promises never to be silent for 20 seconds",
+          "tx": "c99d3d53d65e93818a1995a8a530d5901ca995c9720315eab9e2bb9d762bc524"
+        },
+        {
+          "what": "Ben pays $100",
+          "tx": "98a1a53026896c32577e0f55326bbf7a861894e0e2376b4b8807b1ccbb33d56c"
+        },
+        {
+          "what": "The shop marks a class",
+          "tx": "da1af83372b41675ba75b0271083c77e98dc59c5b5fb51753df395b0e07799ed"
+        },
+        {
+          "what": "Nobody objected, and the shop is gone. A stranger sends $90 home",
+          "tx": "a8cd37c9c7f11a05b82c2ad9a67ab23ecc114e1b500fee841d33a8622bf37c08"
+        },
+        {
+          "what": "Checked: Ben has $990"
+        },
+        {
+          "what": "The shop can still collect the $10 it earned",
+          "tx": "362d7c019a6dd1654ee65032a26433248ed6652b8ea456576c3d39f1c8817072"
+        },
+        {
+          "what": "Checked: the shop has $10"
+        }
+      ]
+    }
+  ]
+}
